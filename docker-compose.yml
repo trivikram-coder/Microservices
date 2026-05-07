@@ -1,0 +1,66 @@
+name: vk-store-microservices
+
+services:
+
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "3000:3000"
+    env_file: ./api-gateway/.env
+    depends_on:
+      - admin-service
+      - auth-service
+      - cart-service
+      - orders-service
+      - payment-gateway-service
+      - products-service
+      - wishlist-service
+
+
+  admin-service:
+    build: ./admin-service
+    ports:
+      - "3001:3001"
+    env_file: ./admin-service/.env
+
+
+  auth-service:
+    build: ./auth-service
+    ports:
+      - "3002:3002"
+    env_file: ./auth-service/.env
+
+
+  cart-service:
+    build: ./cart-service
+    ports:
+      - "3003:3003"
+    env_file: ./cart-service/.env
+
+
+  orders-service:
+    build: ./orders-service
+    ports:
+      - "3004:3004"
+    env_file: ./orders-service/.env
+
+
+  payment-gateway-service:
+    build: ./payment-gateway-service
+    ports:
+      - "3005:3005"
+    env_file: ./payment-gateway-service/.env
+
+
+  products-service:
+    build: ./products-service
+    ports:
+      - "3006:3006"
+    env_file: ./products-service/.env
+
+
+  wishlist-service:
+    build: ./wishlist-service
+    ports:
+      - "3007:3007"
+    env_file: ./wishlist-service/.env
